@@ -1,0 +1,7 @@
+{
+  "title": "RFC 3339 Timestamps",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "profile": "profile.ttl"
+  }
+}

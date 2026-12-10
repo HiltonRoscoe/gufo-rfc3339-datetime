@@ -1,0 +1,285 @@
+@prefix datetime: <https://hiltonroscoe.com/ns/gufo/datetime#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+# Reference rows, before any axiom.
+#
+# T5, same construct, no owner axiom is false: BCP 14 requirement levels and
+# the IETF RFC publication subkind are markup's. RFC 3339 cites RFC 2119,
+# March 1997. The requirement-levels module also records the RFC 8174
+# clarification that the key words are uppercase. That clarification adds no
+# sixth level and withdraws none of the five. This module imports
+# https://hiltonroscoe.com/ns/gufo/markup#requirement-levels and uses
+# markup:RequirementLevel, markup:hasRequirementLevel, and markup:IetfRfc.
+# It does not declare those classes again. The spine does not import that module.
+#
+# T2, citation, not an import: RFC 2234, November 1997, is the ABNF
+# metalanguage. https://hiltonroscoe.com/ns/gufo/abnf# models RFC 5234,
+# STD 68, January 2008. The family catalog names gufo-rfc5234-abnf. The
+# edition strings differ, so this module does not owl:imports that ontology
+# and does not re-axiomatize ABNF. The citation record is ontology/references.ttl.
+#
+# T4, citation, no ontology and no classes of the cited document:
+# ISO 8601:1988(E) is the profile's base and is paywalled, with no repository.
+# ISO 8601:2000 and ISO 8601:1988/Cor.1:1991 are cited and not modeled.
+# RFC 2822, RFC 822, RFC 1123, RFC 1305, the ITU-R time-signal recommendations,
+# the IERS bulletins, and Zeller's congruence are citations.
+# RFC 9557 updates this memo and is not a recorded member of this edition.
+# This module does not declare a suffix class for it.
+# Bibliographic individuals are in ontology/references.ttl.
+# That file imports the citation vocabulary. This reasoned module does not.
+#
+# Particular, then stereotype, for every class declared below:
+# abstract individual + gufo:AbstractIndividualType:
+#   InternetDateTimeFormat, CharacterExpression, TimestampExpression,
+#   ExcludedExpression, DateTime, FullDate, PartialTime, FullTime,
+#   NumericOffset, UnknownLocalOffset, UtcPreferredOffset, SecondFraction,
+#   Hour24Expression, TwoDigitYearExpression, UnqualifiedLocalTime,
+#   SpaceSeparatorExpression, ExcludedDayOfWeek, ProfileConstraint,
+#   FourDigitYearRule, FullyQualifiedRule, UnqualifiedTransmissionRule,
+#   UpperCaseGeneration, ProfileAdoption, CaseLimitation.
+# situation + gufo:SituationType:
+#   AmbiguousYearViolation.
+# No class is a gufo:Kind of gufo:Object. No class is a relator.
+# No class is a quality. Ordering, leap-year arithmetic, and the open
+# leap-second list are recorded, not classes that compute them.
+
+<https://hiltonroscoe.com/ns/gufo/datetime#profile> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/legalcode> ;
+    rdfs:label "Internet timestamp profile"@en ;
+    rdfs:comment """
+        Internet date/time profile of RFC 3339, July 2002, that OWL 2 DL can
+        state. The character syntax that OWL cannot count is the SHACL shape
+        datetime:DateTimeShape. Month lengths and announced leap-second instants
+        are not calculated here.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+dct:license a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# The profile, and the character strings it accepts or rejects
+# ---------------------------------------------------------------------------
+
+datetime:InternetDateTimeFormat a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "Internet date/time format"@en ;
+    skos:definition "The rule-set of the Internet timestamp profile. It is a subset of the ISO 8601 extended format in which the fields and the punctuation of a complete timestamp are mandatory. The publication that states the profile is a separate object."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The rule-set, not a timestamp string."@en .
+
+datetime:CharacterExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith datetime:InternetDateTimeFormat ;
+    rdfs:label "character expression"@en ;
+    skos:definition "A finite character string that a reader might take for a date or a time. It is the string, not the instant the profile's timestamps denote."@en ;
+    cov:clauseNumber "5.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:TimestampExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:CharacterExpression ;
+    rdfs:label "timestamp expression"@en ;
+    skos:definition "A date-time of the Internet profile. Each one names one instant and states an offset from UTC."@en ;
+    cov:clauseNumber "2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:ExcludedExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:CharacterExpression ;
+    owl:disjointWith datetime:TimestampExpression ;
+    rdfs:label "excluded expression"@en ;
+    skos:definition "A character expression the profile does not accept as a timestamp. Hour 24, a two-digit year, a missing offset, a space in place of the date/time separator, and a day-of-week field are in this class."@en ;
+    cov:clauseNumber "5.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:DateTime a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:TimestampExpression ;
+    owl:disjointWith datetime:FullDate , datetime:PartialTime , datetime:FullTime ;
+    rdfs:label "date-time"@en ;
+    skos:definition "A full date, the separator T or t, and a full time. The full time ends with an offset. This is the timestamp production of the profile."@en ;
+    cov:clauseNumber "5.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:FullDate a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:CharacterExpression ;
+    owl:disjointWith datetime:PartialTime , datetime:FullTime ;
+    rdfs:label "full date"@en ;
+    skos:definition "A four-digit year, a hyphen, a month, a hyphen, and a day of the month. It does not by itself name an instant."@en ;
+    cov:clauseNumber "5.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:PartialTime a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:CharacterExpression ;
+    owl:disjointWith datetime:FullTime ;
+    rdfs:label "partial time"@en ;
+    skos:definition "An hour, a minute, and a second, with an optional fraction of a second, and with no offset."@en ;
+    cov:clauseNumber "5.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:FullTime a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:CharacterExpression ;
+    rdfs:label "full time"@en ;
+    skos:definition "A partial time followed by an offset. It does not include a date."@en ;
+    cov:clauseNumber "5.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:NumericOffset a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:CharacterExpression ;
+    rdfs:label "numeric offset"@en ;
+    skos:definition "An offset written as a sign, an hour, a colon, and a minute. The sign is the direction of local time minus UTC. Alphabetic zone labels are not this class."@en ;
+    cov:clauseNumber "4.2" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:UnknownLocalOffset a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:DateTime ;
+    owl:disjointWith datetime:UtcPreferredOffset ;
+    rdfs:label "unknown local offset"@en ;
+    skos:definition "A date-time whose numeric offset is minus zero hours and zero minutes. UTC is known and the local offset is not. It is not a UTC-preferred offset."@en ;
+    cov:clauseNumber "4.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:UtcPreferredOffset a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:DateTime ;
+    rdfs:label "UTC-preferred offset"@en ;
+    skos:definition "A date-time whose offset is Z, z, or plus zero hours and zero minutes. UTC is the preferred reference point for that instant."@en ;
+    cov:clauseNumber "4.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:SecondFraction a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:CharacterExpression ;
+    owl:disjointWith datetime:DateTime ;
+    rdfs:label "second fraction"@en ;
+    skos:definition "The optional fraction of a second. A decimal point and at least one digit. It is the one optional field of the profile."@en ;
+    cov:clauseNumber "5.3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:Hour24Expression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:ExcludedExpression ;
+    rdfs:label "hour-24 expression"@en ;
+    skos:definition "A character expression that uses 24 as the hour. The profile allows hours from 00 through 23 only."@en ;
+    cov:clauseNumber "5.7" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:TwoDigitYearExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:ExcludedExpression ;
+    rdfs:label "two-digit year expression"@en ;
+    skos:definition "A character expression whose year field has two digits. Internet protocols generate four-digit years."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:UnqualifiedLocalTime a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:ExcludedExpression ;
+    rdfs:label "unqualified local time"@en ;
+    skos:definition "A date and a time of day with no offset from UTC. The profile does not accept it as a timestamp."@en ;
+    cov:clauseNumber "4.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:SpaceSeparatorExpression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:ExcludedExpression ;
+    rdfs:label "space-separator expression"@en ;
+    skos:definition "A full date and a full time separated by a space. The profile's timestamp production separates them with T or t. A note that an application might choose a space is not a second production."@en ;
+    cov:clauseNumber "5.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Erratum 5783 holds the note for a document update and does not replace the production."@en .
+
+datetime:ExcludedDayOfWeek a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:ExcludedExpression ;
+    rdfs:label "excluded day of week"@en ;
+    skos:definition "A day-of-week field. The profile does not carry one, because a weekday can disagree with the date and the weekday can be computed from the date."@en ;
+    cov:clauseNumber "5.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:lexicalForm a owl:DatatypeProperty ;
+    rdfs:label "lexical form"@en ;
+    skos:definition "The character string of an expression, with no added spaces."@en ;
+    rdfs:domain datetime:CharacterExpression ;
+    rdfs:range xsd:string ;
+    cov:clauseNumber "5.6" .
+
+# ---------------------------------------------------------------------------
+# Constraints. Calendar arithmetic and the open leap-second list are not
+# among these classes.
+# ---------------------------------------------------------------------------
+
+datetime:ProfileConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    owl:disjointWith datetime:CharacterExpression , datetime:InternetDateTimeFormat ;
+    rdfs:label "profile constraint"@en ;
+    skos:definition "A rule of the Internet timestamp profile. The same rule applies to every expression. The rule is not itself a character string."@en ;
+    cov:clauseNumber "5" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+datetime:FourDigitYearRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:ProfileConstraint ,
+        [ a owl:Restriction ;
+          owl:onProperty markup:hasRequirementLevel ;
+          owl:hasValue markup:mustLevel ] ;
+    rdfs:label "four-digit year rule"@en ;
+    skos:definition "Internet protocols generate four-digit years. A two-digit year is not a year field of this profile."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Requirement level: absolute requirement, from the imported BCP 14 module."@en .
+
+datetime:FullyQualifiedRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:ProfileConstraint ,
+        [ a owl:Restriction ;
+          owl:onProperty markup:hasRequirementLevel ;
+          owl:hasValue markup:mustLevel ] ;
+    rdfs:label "fully qualified timestamp rule"@en ;
+    skos:definition "A timestamp used by an Internet protocol states a full date, a time, and an offset from UTC."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Requirement level: absolute requirement."@en .
+
+datetime:UnqualifiedTransmissionRule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:ProfileConstraint ,
+        [ a owl:Restriction ;
+          owl:onProperty markup:hasRequirementLevel ;
+          owl:hasValue markup:mustLevel ] ;
+    rdfs:label "unqualified-transmission rule"@en ;
+    skos:definition "A host that transmits a time to another host and does not know the UTC offset does not send an unqualified local time. The profile's timestamp already requires an offset."@en ;
+    cov:clauseNumber "4.4" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Requirement level: absolute requirement."@en .
+
+datetime:UpperCaseGeneration a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:ProfileConstraint ,
+        [ a owl:Restriction ;
+          owl:onProperty markup:hasRequirementLevel ;
+          owl:hasValue markup:shouldLevel ] ;
+    rdfs:label "uppercase generation"@en ;
+    skos:definition "An application that generates a timestamp uses uppercase T and Z. Lowercase t and z remain in the syntax."@en ;
+    cov:clauseNumber "5.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Requirement level: recommended."@en .
+
+datetime:ProfileAdoption a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:ProfileConstraint ,
+        [ a owl:Restriction ;
+          owl:onProperty markup:hasRequirementLevel ;
+          owl:hasValue markup:shouldLevel ] ;
+    rdfs:label "profile adoption"@en ;
+    skos:definition "A new Internet protocol uses this profile when it needs a timestamp."@en ;
+    cov:clauseNumber "5.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Requirement level: recommended."@en .
+
+datetime:CaseLimitation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf datetime:ProfileConstraint ,
+        [ a owl:Restriction ;
+          owl:onProperty markup:hasRequirementLevel ;
+          owl:hasValue markup:mayLevel ] ;
+    rdfs:label "case limitation"@en ;
+    skos:definition "A specification that uses the profile in a case-sensitive context may require uppercase T and Z."@en ;
+    cov:clauseNumber "5.6" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Requirement level: optional."@en .
+
+datetime:AmbiguousYearViolation a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "ambiguous year violation"@en ;
+    skos:definition "A situation in which a two-digit year is offered where the profile requires a four-digit year."@en ;
+    cov:clauseNumber "3" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en .

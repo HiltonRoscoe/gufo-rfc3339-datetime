@@ -1,0 +1,106 @@
+@prefix datetime: <https://hiltonroscoe.com/ns/gufo/datetime#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/datetime#profile-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/datetime#> ,
+                <https://hiltonroscoe.com/ns/gufo/datetime#profile> ,
+                <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> ;
+    dc:title "gUFO-RFC 3339 Timestamps profile examples"@en ;
+    rdfs:comment "Examples of the profile and of expressions the profile rejects. Lexical forms are original values, not a quotation of the memo."@en .
+
+datetime:internetDateTimeFormat a datetime:InternetDateTimeFormat ;
+    rdfs:label "Internet date/time format"@en .
+
+datetime:rfc3339 a markup:IetfRfc , markup:HostSpecification ;
+    markup:defines datetime:internetDateTimeFormat ;
+    rdfs:label "RFC 3339"@en ;
+    rdfs:comment "The Standards Track memo of July 2002 that states this profile. It does not import an ontology of ISO 8601 or of RFC 5234."@en .
+
+datetime:fourDigitYearRule a datetime:FourDigitYearRule ;
+    rdfs:label "four-digit year rule"@en .
+
+datetime:fullyQualifiedRule a datetime:FullyQualifiedRule ;
+    rdfs:label "fully qualified timestamp rule"@en .
+
+datetime:unqualifiedTransmissionRule a datetime:UnqualifiedTransmissionRule ;
+    rdfs:label "unqualified-transmission rule"@en .
+
+datetime:upperCaseGeneration a datetime:UpperCaseGeneration ;
+    rdfs:label "uppercase generation"@en .
+
+datetime:profileAdoption a datetime:ProfileAdoption ;
+    rdfs:label "profile adoption"@en .
+
+datetime:caseLimitation a datetime:CaseLimitation ;
+    rdfs:label "case limitation"@en .
+
+datetime:sampleAmbiguousYear a datetime:AmbiguousYearViolation ;
+    markup:violates datetime:fourDigitYearRule ;
+    rdfs:label "sample two-digit year"@en .
+
+# Timestamps from the profile's own examples, rewritten as lexical forms.
+datetime:exampleUtc1985 a datetime:DateTime , datetime:UtcPreferredOffset ;
+    datetime:lexicalForm "1985-04-12T23:20:50.52Z" ;
+    rdfs:label "1985-04-12T23:20:50.52Z"@en .
+
+datetime:exampleLowerCase a datetime:DateTime , datetime:UtcPreferredOffset ;
+    datetime:lexicalForm "1985-04-12t23:20:50.52z" ;
+    rdfs:label "lowercase t and z"@en .
+
+datetime:examplePlusZero a datetime:DateTime , datetime:UtcPreferredOffset ;
+    datetime:lexicalForm "1985-04-12T23:20:50.52+00:00" ;
+    rdfs:label "plus zero offset"@en .
+
+datetime:exampleUnknown a datetime:UnknownLocalOffset ;
+    datetime:lexicalForm "1985-04-12T23:20:50.52-00:00" ;
+    rdfs:label "unknown local offset"@en .
+
+datetime:exampleOffset1996 a datetime:DateTime ;
+    datetime:lexicalForm "1996-12-19T16:39:57-08:00" ;
+    rdfs:label "numeric offset -08:00"@en .
+
+datetime:exampleLeap1990 a datetime:DateTime , datetime:UtcPreferredOffset ;
+    datetime:lexicalForm "1990-12-31T23:59:60Z" ;
+    rdfs:label "leap second in UTC"@en .
+
+datetime:exampleLeapPacific a datetime:DateTime ;
+    datetime:lexicalForm "1990-12-31T15:59:60-08:00" ;
+    rdfs:label "leap second with an offset"@en .
+
+datetime:exampleNetherlands a datetime:DateTime ;
+    datetime:lexicalForm "1937-01-01T12:00:27.87+00:20" ;
+    rdfs:label "offset of twenty minutes"@en .
+
+datetime:exampleFullDate a datetime:FullDate ;
+    datetime:lexicalForm "1985-04-12" ;
+    rdfs:label "full date"@en .
+
+datetime:examplePartialTime a datetime:PartialTime ;
+    datetime:lexicalForm "23:20:50.52" ;
+    rdfs:label "partial time"@en .
+
+datetime:exampleFullTime a datetime:FullTime ;
+    datetime:lexicalForm "23:20:50.52Z" ;
+    rdfs:label "full time"@en .
+
+# Rejected expressions. Not timestamps.
+datetime:exampleHour24 a datetime:Hour24Expression ;
+    datetime:lexicalForm "1985-04-12T24:00:00Z" ;
+    rdfs:label "hour 24"@en .
+
+datetime:exampleTwoDigitYear a datetime:TwoDigitYearExpression ;
+    datetime:lexicalForm "85-04-12" ;
+    rdfs:label "two-digit year"@en .
+
+datetime:exampleUnqualified a datetime:UnqualifiedLocalTime ;
+    datetime:lexicalForm "1985-04-12T23:20:50.52" ;
+    rdfs:label "missing offset"@en .
+
+datetime:exampleSpaceSeparator a datetime:SpaceSeparatorExpression ;
+    datetime:lexicalForm "1985-04-12 23:20:50.52Z" ;
+    rdfs:label "space separator"@en .

@@ -1,0 +1,87 @@
+@prefix datetime: <https://hiltonroscoe.com/ns/gufo/datetime#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. Not a reasoned module.
+# The spine does not import this file or the citation vocabulary.
+# T2 carries citedEdition, modeledBy, and modeledEdition.
+# T4 carries citedEdition only, because no ontology models that document.
+
+<https://hiltonroscoe.com/ns/gufo/datetime#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-RFC 3339 Timestamps citations"@en ;
+    rdfs:comment "Bibliographic individuals for documents RFC 3339 names. Edition labels are bibliographic facts. This file imports no specification ontology."@en .
+
+# T2. Cited RFC 2234. Modeled edition is RFC 5234. Not an import.
+datetime:rfc2234 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 2234, November 1997" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/abnf#> ;
+    rdfs:label "RFC 2234"@en ;
+    rdfs:comment "ABNF metalanguage of the profile syntax. The family catalog names gufo-rfc5234-abnf. That repository models a later edition, so the profile module does not import it."@en .
+
+<https://hiltonroscoe.com/ns/gufo/abnf#> cit:modeledEdition "RFC 5234, STD 68, January 2008" .
+
+# T4. No ontology.
+datetime:iso86011988 a markup:ReferencedPublication ;
+    cit:citedEdition "ISO 8601:1988(E), June 1988" ;
+    rdfs:label "ISO 8601:1988"@en ;
+    rdfs:comment "The profile's base. Paywalled, with no repository. The Internet profile is this memo's grammar, not a class of that standard."@en .
+
+datetime:iso8601cor1991 a markup:ReferencedPublication ;
+    cit:citedEdition "ISO 8601:1988/Cor.1:1991" ;
+    rdfs:label "ISO 8601:1988/Cor.1:1991" ;
+    rdfs:comment "Verified erratum 4110 names this corrigendum in the informational appendix. It does not change the profile syntax."@en .
+
+datetime:iso86012000 a markup:ReferencedPublication ;
+    cit:citedEdition "ISO 8601:2000, December 2000" ;
+    rdfs:label "ISO 8601:2000"@en ;
+    rdfs:comment "Later revision named by the memo. The informational appendix is based on the 1988 text and does not track this revision."@en .
+
+datetime:rfc2119 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 2119, March 1997" ;
+    rdfs:label "RFC 2119"@en ;
+    rdfs:comment "BCP 14 key words. The five levels are markup:RequirementLevel in the imported requirement-levels module. This record names the cited edition and does not import a second vocabulary."@en .
+
+datetime:rfc2822 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 2822, April 2001" ;
+    rdfs:label "RFC 2822"@en ;
+    rdfs:comment "Internet message format whose numeric offsets the memo compares with this profile."@en .
+
+datetime:rfc822 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 822, August 1982" ;
+    rdfs:label "RFC 822"@en ;
+    rdfs:comment "Earlier mail date format cited for alphabetic zone labels that this profile does not use."@en .
+
+datetime:rfc1123 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 1123, October 1989" ;
+    rdfs:label "RFC 1123"@en ;
+    rdfs:comment "Host requirements cited with the history of alphabetic zone labels."@en .
+
+datetime:rfc1305 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 1305, March 1992" ;
+    rdfs:label "RFC 1305"@en ;
+    rdfs:comment "Network Time Protocol, named as one way for a host to learn UTC. This ontology does not axiomatize that protocol."@en .
+
+datetime:ituTimeSignals a markup:ReferencedPublication ;
+    cit:citedEdition "ITU-R recommendations for time signals and frequency standards" ;
+    rdfs:label "ITU-R time signals"@en ;
+    rdfs:comment "Time-scale documents named for background. No ontology and no local text."@en .
+
+datetime:iersBulletins a markup:ReferencedPublication ;
+    cit:citedEdition "IERS Bulletins" ;
+    rdfs:label "IERS Bulletins"@en ;
+    rdfs:comment "Announcements of leap seconds. The memo says those instants cannot be predicted far ahead. Verified erratum 3710 corrects a bibliographic URL and does not change the profile."@en .
+
+datetime:zeller1886 a markup:ReferencedPublication ;
+    cit:citedEdition "Zeller, Kalender-Formeln, 1886" ;
+    rdfs:label "Zeller's congruence"@en ;
+    rdfs:comment "Source of the sample weekday calculation in the informational appendix. The profile does not carry a weekday field."@en .
+
+datetime:rfc9557 a markup:ReferencedPublication ;
+    cit:citedEdition "RFC 9557" ;
+    rdfs:label "RFC 9557"@en ;
+    rdfs:comment "A later update of this memo. It is not a member of the recorded edition. This ontology does not axiomatize its suffix."@en .
