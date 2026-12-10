@@ -1,0 +1,102 @@
+@prefix datetime: <https://hiltonroscoe.com/ns/gufo/datetime#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/datetime#coverage> a owl:Ontology ;
+    dc:title "gUFO-RFC 3339 Timestamps clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+datetime:Coverage-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The introduction limits the profile to instants in the years 0000 through 9999, each with a stated UTC offset, and excludes periods and intervals. Those bounds are the four-digit date-time syntax of clause 5.6. A duration is not a class of this profile." ;
+    rdfs:label "1 coverage"@en .
+datetime:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "This section adopts the BCP 14 key words. The five levels are markup:RequirementLevel in the imported requirement-levels module. This ontology does not declare a second set of levels. The definitions of UTC, the second, the minute, the hour, the day, the leap year, and the suffix Z are the background of that profile." ;
+    rdfs:label "2 coverage"@en .
+datetime:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ; cov:status "encoded" ;
+    cov:addressedBy datetime:FourDigitYearRule , datetime:FullyQualifiedRule ;
+    rdfs:label "3 coverage"@en .
+datetime:Coverage-4-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.1" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Daylight-saving rules change by local law and are outside this profile. The profile does not classify civil time zones. A timestamp still states an offset, which is datetime:DateTime." ;
+    rdfs:label "4.1 coverage"@en .
+datetime:Coverage-4-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.2" ; cov:status "encoded" ; cov:addressedBy datetime:NumericOffset ;
+    rdfs:label "4.2 coverage"@en .
+datetime:Coverage-4-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.3" ; cov:status "encoded" ; cov:addressedBy datetime:UnknownLocalOffset ;
+    rdfs:label "4.3 coverage"@en .
+datetime:Coverage-4-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4.4" ; cov:status "encoded" ; cov:addressedBy datetime:UnqualifiedTransmissionRule ;
+    rdfs:label "4.4 coverage"@en .
+datetime:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ; cov:status "encoded" ; cov:addressedBy datetime:InternetDateTimeFormat ;
+    rdfs:label "5 coverage"@en .
+datetime:Coverage-5-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.1" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "String sorting of equal-width timestamps is a comparison OWL 2 DL does not perform. The profile makes the punctuation mandatory, which is the syntax checked by datetime:DateTimeShape. Verified erratum 293 is editorial and does not add optional punctuation to the profile." ;
+    rdfs:label "5.1 coverage"@en .
+datetime:Coverage-5-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.2" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Advice that a client prepare a local display, including a translation of UTC to local time, quantifies over localities this memo does not list. It is not a field of the timestamp syntax." ;
+    rdfs:label "5.2 coverage"@en .
+datetime:Coverage-5-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.3" ; cov:status "encoded" ; cov:addressedBy datetime:SecondFraction ;
+    rdfs:label "5.3 coverage"@en .
+datetime:Coverage-5-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.4" ; cov:status "encoded" ; cov:addressedBy datetime:ExcludedDayOfWeek ;
+    rdfs:label "5.4 coverage"@en .
+datetime:Coverage-5-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.5" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The complete ISO 8601 grammar, including basic format, partial dates, durations, and periods, is the informational appendix. ISO 8601 has no ontology in this family. The profile is datetime:InternetDateTimeFormat, the extended-format subset with mandatory punctuation." ;
+    rdfs:label "5.5 coverage"@en .
+datetime:Coverage-5-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.6" ; cov:status "shacl-encoded" ; cov:shaclValidatedBy datetime:DateTimeShape ;
+    rdfs:label "5.6 coverage"@en .
+datetime:Coverage-5-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.7" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Which day numbers a month allows depends on a leap-year calculation, and which instants may use second 60 depends on leap seconds the memo says cannot be predicted. The hour range 00 through 23, which rejects hour 24, is datetime:Hour24Expression together with datetime:DateTimeShape. The lexical second value 60 remains in that shape." ;
+    rdfs:label "5.7 coverage"@en .
+datetime:Coverage-5-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "5.8" ; cov:status "encoded" ; cov:addressedBy datetime:exampleUtc1985 ;
+    rdfs:label "5.8 coverage"@en .
+datetime:Coverage-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "6" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The bibliography names ISO 8601:1988, which has no ontology here, RFC 2234, whose later edition RFC 5234 is not imported, and RFC 2119, whose five levels are the imported requirement-levels module. The individuals are in ontology/references.ttl." ;
+    rdfs:label "6 coverage"@en .
+datetime:Coverage-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "7" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Emitting UTC only is a site choice about monitoring. It does not remove the offset from the profile. The offset remains part of datetime:DateTime." ;
+    rdfs:label "7 coverage"@en .
+datetime:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The collected grammar is informational, may contain errors, and is not the profile. Verified errata 4110, 1584, and the appendix notes in erratum 293 discuss that grammar and do not change the syntax checked by datetime:DateTimeShape. ISO 8601 remains the cited standard." ;
+    rdfs:label "A coverage"@en .
+datetime:Coverage-B a cov:ClauseCoverage ;
+    cov:clauseNumber "B" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The weekday sample is a calculation OWL 2 DL does not perform. The profile has no weekday field, which is datetime:ExcludedDayOfWeek." ;
+    rdfs:label "B coverage"@en .
+datetime:Coverage-C a cov:ClauseCoverage ;
+    cov:clauseNumber "C" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The leap-year sample is a calculation. The definition of a leap year in clause 2 is the background of the month-length restriction, which clause 5.7 records because OWL 2 DL does not compute the modulus." ;
+    rdfs:label "C coverage"@en .
+datetime:Coverage-D a cov:ClauseCoverage ;
+    cov:clauseNumber "D" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The table is an excerpt of announced leap seconds, not a closed list. A leap second at the end of a UTC day is written with second 60, which datetime:DateTimeShape allows and does not limit to a predicted instant." ;
+    rdfs:label "D coverage"@en .
+datetime:Coverage-acknowledgements a cov:ClauseCoverage ;
+    cov:clauseNumber "acknowledgements" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Acknowledgements name people. They state no timestamp constraint." ;
+    rdfs:label "acknowledgements coverage"@en .
+datetime:Coverage-authors a cov:ClauseCoverage ;
+    cov:clauseNumber "authors" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The authors' addresses state no timestamp constraint." ;
+    rdfs:label "authors coverage"@en .
+datetime:Coverage-copyright a cov:ClauseCoverage ;
+    cov:clauseNumber "copyright" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The copyright statement of the memo states no timestamp constraint. The ontology itself is licensed under CC BY 4.0." ;
+    rdfs:label "copyright coverage"@en .

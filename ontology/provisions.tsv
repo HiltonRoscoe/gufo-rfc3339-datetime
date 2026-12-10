@@ -1,0 +1,9 @@
+2	MUST	The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119 [RFC2119].
+3	MUST	The following requirements are to address the problems of ambiguity of 2-digit years: o Internet Protocols MUST generate four digit years in dates.
+3	MUST	The problems with two digit years amply demonstrate why all dates and times used in Internet protocols MUST be fully qualified.
+4.4	MUST	Systems that are configured with a local time, are unaware of the corresponding UTC offset, and depend on time synchronization with other Internet systems, MUST use a mechanism that ensures correct synchronization with UTC.
+4.4	MUST	This host MUST correct unqualified local times that are transmitted to other hosts.
+5.2	SHOULD	Because no date and time format is readable according to the conventions of all countries, Internet clients SHOULD be prepared to transform dates into a display format suitable for the locality.
+5.6	SHOULD	The following profile of ISO 8601 [ISO8601] dates SHOULD be used in new protocols on the Internet.
+5.6	MAY	Specifications that use this format in such environments MAY further limit the date/time syntax so that the letters 'T' and 'Z' used in the date/time syntax must always be upper case.
+5.6	SHOULD	Applications that generate this format SHOULD use upper case letters.

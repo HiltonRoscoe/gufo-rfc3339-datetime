@@ -1,0 +1,111 @@
+@prefix datetime: <https://hiltonroscoe.com/ns/gufo/datetime#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/datetime#clauses> a owl:Ontology ;
+    dc:title "gUFO-RFC 3339 Timestamps clause manifest"@en ;
+    rdfs:comment "Leaves of RFC 3339, July 2002. Numbered sections follow the pinned text. Section 4 has children and an empty opening, so it is not a leaf. Section 5's opening defines the profile and is a leaf beside its children. Appendices and the unnumbered end matter are leaves the plain-text extractor does not number. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+datetime:Clause-1 a cov:Clause ;
+    cov:clauseNumber "1" ; cov:clauseTitle "Introduction"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "1 Introduction"@en .
+datetime:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ; cov:clauseTitle "Definitions"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "2 Definitions"@en .
+datetime:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ; cov:clauseTitle "Two Digit Years"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "3 Two Digit Years"@en .
+datetime:Clause-4-1 a cov:Clause ;
+    cov:clauseNumber "4.1" ; cov:clauseTitle "Coordinated Universal Time (UTC)"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4.1 Coordinated Universal Time (UTC)"@en .
+datetime:Clause-4-2 a cov:Clause ;
+    cov:clauseNumber "4.2" ; cov:clauseTitle "Local Offsets"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4.2 Local Offsets"@en .
+datetime:Clause-4-3 a cov:Clause ;
+    cov:clauseNumber "4.3" ; cov:clauseTitle "Unknown Local Offset Convention"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4.3 Unknown Local Offset Convention"@en .
+datetime:Clause-4-4 a cov:Clause ;
+    cov:clauseNumber "4.4" ; cov:clauseTitle "Unqualified Local Time"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "4.4 Unqualified Local Time"@en .
+datetime:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ; cov:clauseTitle "Date and Time format"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5 Date and Time format"@en ;
+    rdfs:comment "Opening of section 5, which defines the profile. The parent is not a separate non-leaf entry."@en .
+datetime:Clause-5-1 a cov:Clause ;
+    cov:clauseNumber "5.1" ; cov:clauseTitle "Ordering"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5.1 Ordering"@en .
+datetime:Clause-5-2 a cov:Clause ;
+    cov:clauseNumber "5.2" ; cov:clauseTitle "Human Readability"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5.2 Human Readability"@en .
+datetime:Clause-5-3 a cov:Clause ;
+    cov:clauseNumber "5.3" ; cov:clauseTitle "Rarely Used Options"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5.3 Rarely Used Options"@en .
+datetime:Clause-5-4 a cov:Clause ;
+    cov:clauseNumber "5.4" ; cov:clauseTitle "Redundant Information"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5.4 Redundant Information"@en .
+datetime:Clause-5-5 a cov:Clause ;
+    cov:clauseNumber "5.5" ; cov:clauseTitle "Simplicity"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5.5 Simplicity"@en .
+datetime:Clause-5-6 a cov:Clause ;
+    cov:clauseNumber "5.6" ; cov:clauseTitle "Internet Date/Time Format"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5.6 Internet Date/Time Format"@en .
+datetime:Clause-5-7 a cov:Clause ;
+    cov:clauseNumber "5.7" ; cov:clauseTitle "Restrictions"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5.7 Restrictions"@en .
+datetime:Clause-5-8 a cov:Clause ;
+    cov:clauseNumber "5.8" ; cov:clauseTitle "Examples"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "5.8 Examples"@en .
+datetime:Clause-6 a cov:Clause ;
+    cov:clauseNumber "6" ; cov:clauseTitle "References"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "6 References"@en .
+datetime:Clause-7 a cov:Clause ;
+    cov:clauseNumber "7" ; cov:clauseTitle "Security Considerations"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "7 Security Considerations"@en .
+datetime:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ; cov:clauseTitle "ISO 8601 Collected ABNF"@en ;
+    cov:isNormative false ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "Appendix A ISO 8601 Collected ABNF"@en .
+datetime:Clause-B a cov:Clause ;
+    cov:clauseNumber "B" ; cov:clauseTitle "Day of the Week"@en ;
+    cov:isNormative false ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "Appendix B Day of the Week"@en .
+datetime:Clause-C a cov:Clause ;
+    cov:clauseNumber "C" ; cov:clauseTitle "Leap Years"@en ;
+    cov:isNormative false ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "Appendix C Leap Years"@en .
+datetime:Clause-D a cov:Clause ;
+    cov:clauseNumber "D" ; cov:clauseTitle "Leap Seconds"@en ;
+    cov:isNormative true ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "Appendix D Leap Seconds"@en .
+datetime:Clause-acknowledgements a cov:Clause ;
+    cov:clauseNumber "acknowledgements" ; cov:clauseTitle "Acknowledgements"@en ;
+    cov:isNormative false ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "Acknowledgements"@en .
+datetime:Clause-authors a cov:Clause ;
+    cov:clauseNumber "authors" ; cov:clauseTitle "Authors' Addresses"@en ;
+    cov:isNormative false ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "Authors' Addresses"@en .
+datetime:Clause-copyright a cov:Clause ;
+    cov:clauseNumber "copyright" ; cov:clauseTitle "Full Copyright Statement"@en ;
+    cov:isNormative false ; cov:owningPhase "P2" ; cov:isLeaf true ;
+    rdfs:label "Full Copyright Statement"@en .

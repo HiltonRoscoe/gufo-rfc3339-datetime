@@ -1,0 +1,133 @@
+@prefix datetime: <https://hiltonroscoe.com/ns/gufo/datetime#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file together with cq/foundational-cq.ttl.
+# A negative is cq:form inconsistency or disjoint.
+<https://hiltonroscoe.com/ns/gufo/datetime#profile-cq> a owl:Ontology ;
+    dc:title "gUFO-RFC 3339 Timestamps profile competency questions"@en ;
+    rdfs:comment "Positive questions are entailments. Negatives are an asserted disjointness or an inconsistency probe."@en .
+
+datetime:cq-example-is-date-time a cq:Question ;
+    cq:id "example-is-date-time" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX datetime: <https://hiltonroscoe.com/ns/gufo/datetime#>
+        ASK { datetime:exampleUtc1985 a datetime:DateTime }
+        """ .
+
+datetime:cq-unknown-is-date-time a cq:Question ;
+    cq:id "unknown-offset-is-date-time" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX datetime: <https://hiltonroscoe.com/ns/gufo/datetime#>
+        ASK { datetime:exampleUnknown a datetime:DateTime }
+        """ .
+
+datetime:cq-format-is-formal-language a cq:Question ;
+    cq:id "format-is-formal-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX datetime: <https://hiltonroscoe.com/ns/gufo/datetime#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { datetime:internetDateTimeFormat a markup:FormalLanguage }
+        """ .
+
+datetime:cq-rfc-defines-format a cq:Question ;
+    cq:id "rfc-defines-format" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX datetime: <https://hiltonroscoe.com/ns/gufo/datetime#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { datetime:rfc3339 markup:defines datetime:internetDateTimeFormat }
+        """ .
+
+datetime:cq-rfc-is-normative-publication a cq:Question ;
+    cq:id "rfc-is-normative-publication" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX datetime: <https://hiltonroscoe.com/ns/gufo/datetime#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { datetime:rfc3339 a markup:NormativePublication }
+        """ .
+
+datetime:cq-four-digit-is-must a cq:Question ;
+    cq:id "four-digit-year-is-must" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX datetime: <https://hiltonroscoe.com/ns/gufo/datetime#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { datetime:fourDigitYearRule markup:hasRequirementLevel markup:mustLevel }
+        """ .
+
+datetime:cq-fully-qualified-is-must a cq:Question ;
+    cq:id "fully-qualified-is-must" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX datetime: <https://hiltonroscoe.com/ns/gufo/datetime#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { datetime:fullyQualifiedRule markup:hasRequirementLevel markup:mustLevel }
+        """ .
+
+datetime:cq-uppercase-is-should a cq:Question ;
+    cq:id "uppercase-generation-is-should" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX datetime: <https://hiltonroscoe.com/ns/gufo/datetime#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { datetime:upperCaseGeneration markup:hasRequirementLevel markup:shouldLevel }
+        """ .
+
+datetime:cq-hour24-is-excluded a cq:Question ;
+    cq:id "hour24-is-excluded" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX datetime: <https://hiltonroscoe.com/ns/gufo/datetime#>
+        ASK { datetime:exampleHour24 a datetime:ExcludedExpression }
+        """ .
+
+datetime:cq-timestamp-disjoint-excluded a cq:Question ;
+    cq:id "timestamp-disjoint-excluded" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left datetime:TimestampExpression ;
+    cq:right datetime:ExcludedExpression .
+
+datetime:cq-unknown-disjoint-utc-preferred a cq:Question ;
+    cq:id "unknown-offset-disjoint-utc-preferred" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left datetime:UnknownLocalOffset ;
+    cq:right datetime:UtcPreferredOffset .
+
+datetime:cq-not-both-timestamp-and-excluded a cq:Question ;
+    cq:id "not-both-timestamp-and-excluded" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix datetime: <https://hiltonroscoe.com/ns/gufo/datetime#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        <https://hiltonroscoe.com/ns/gufo/datetime#excluded-probe> a owl:Ontology .
+        datetime:probeBoth a datetime:DateTime, datetime:Hour24Expression .
+        """ .

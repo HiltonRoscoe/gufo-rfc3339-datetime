@@ -1,0 +1,74 @@
+@prefix datetime: <https://hiltonroscoe.com/ns/gufo/datetime#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Lexical constraints the reasoner does not count. Patterns are Java regular
+# expressions matched against the whole literal. Month 01-12, hour 00-23,
+# minute 00-59, and second 00-60 are in the patterns. Which day numbers a
+# month allows, and which instants may use second 60, are not.
+
+datetime:DateTimeShape a sh:NodeShape ;
+    sh:name "Internet date-time" ;
+    sh:targetClass datetime:DateTime ;
+    sh:property [
+        sh:path datetime:lexicalForm ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:[0-9]{4})-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])[Tt](?:[01][0-9]|2[0-3]):[0-5][0-9]:(?:[0-5][0-9]|60)(?:\\.[0-9]+)?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$"
+    ] .
+
+datetime:FullDateShape a sh:NodeShape ;
+    sh:name "full date" ;
+    sh:targetClass datetime:FullDate ;
+    sh:property [
+        sh:path datetime:lexicalForm ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:[0-9]{4})-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])$"
+    ] .
+
+datetime:PartialTimeShape a sh:NodeShape ;
+    sh:name "partial time" ;
+    sh:targetClass datetime:PartialTime ;
+    sh:property [
+        sh:path datetime:lexicalForm ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:[01][0-9]|2[0-3]):[0-5][0-9]:(?:[0-5][0-9]|60)(?:\\.[0-9]+)?$"
+    ] .
+
+datetime:FullTimeShape a sh:NodeShape ;
+    sh:name "full time" ;
+    sh:targetClass datetime:FullTime ;
+    sh:property [
+        sh:path datetime:lexicalForm ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:[01][0-9]|2[0-3]):[0-5][0-9]:(?:[0-5][0-9]|60)(?:\\.[0-9]+)?(?:[Zz]|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])$"
+    ] .
+
+datetime:UnknownLocalOffsetShape a sh:NodeShape ;
+    sh:name "unknown local offset" ;
+    sh:targetClass datetime:UnknownLocalOffset ;
+    sh:property [
+        sh:path datetime:lexicalForm ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:[0-9]{4})-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])[Tt](?:[01][0-9]|2[0-3]):[0-5][0-9]:(?:[0-5][0-9]|60)(?:\\.[0-9]+)?-00:00$"
+    ] .
+
+datetime:UtcPreferredOffsetShape a sh:NodeShape ;
+    sh:name "UTC-preferred offset" ;
+    sh:targetClass datetime:UtcPreferredOffset ;
+    sh:property [
+        sh:path datetime:lexicalForm ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:[0-9]{4})-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])[Tt](?:[01][0-9]|2[0-3]):[0-5][0-9]:(?:[0-5][0-9]|60)(?:\\.[0-9]+)?(?:[Zz]|\\+00:00)$"
+    ] .
